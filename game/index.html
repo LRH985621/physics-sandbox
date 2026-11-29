@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Tumbleworks</h1>
+    <span class="tagline">a physics sandbox</span>
+  </div>
+  <div class="hud" aria-label="Score and simulation stats">
+    <div class="stat"><span class="stat-label">Score</span><strong id="score">0</strong></div>
+    <div class="stat"><span class="stat-label">Stars</span><strong id="stars">0</strong></div>
+    <div class="stat"><span class="stat-label">Bodies</span><strong id="bodies">0</strong></div>
+    <div class="stat"><span class="stat-label">Energy</span><strong id="energy">0</strong></div>
+    <div class="stat"><span class="stat-label">FPS</span><strong id="fps">60</strong></div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-wrap">
+    <div id="toolbar" class="toolbar" role="toolbar" aria-label="Build tools"></div>
+    <p id="tool-hint" class="hint">Drag bodies around, fling them</p>
+    <div class="canvas-frame">
+      <canvas id="stage" aria-label="Physics sandbox play area"></canvas>
+      <p id="caption" class="caption">Build towers, pour sand, knock the star down.</p>
+    </div>
+    <div class="transport">
+      <button id="pause-btn" type="button" aria-pressed="false">⏸ Pause</button>
+      <button id="step-btn" type="button">Step</button>
+      <button id="reset-btn" type="button">↺ Reset</button>
+      <button id="clear-btn" type="button">✕ Clear</button>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <section class="card challenge">
+      <h2 id="challenge-title">Knock the star down!</h2>
+      <p id="challenge-body"></p>
+      <p class="challenge-note">A new star appears on the perch a few seconds after each drop.</p>
+    </section>
+
+    <section class="card">
+      <h2>Build a scene</h2>
+      <div id="presets" class="presets"></div>
+    </section>
+
+    <section class="card">
+      <h2>Physics</h2>
+      <label class="slider-row">
+        <span>Gravity <output id="gravity-value">980 px/s²</output></span>
+        <input id="gravity" type="range" min="0" max="2000" step="20" value="980">
+      </label>
+      <label class="slider-row">
+        <span>Bounciness <output id="bounce-value">100%</output></span>
+        <input id="bounce" type="range" min="0" max="200" step="5" value="100">
+      </label>
+      <label class="slider-row">
+        <span>Time speed <output id="speed-value">100%</output></span>
+        <input id="speed" type="range" min="25" max="200" step="25" value="100">
+      </label>
+      <label class="check-row">
+        <input id="sound" type="checkbox"> Impact sounds
+      </label>
+    </section>
+
+    <section class="card howto">
+      <h2>How to play</h2>
+      <ul>
+        <li><strong>Grab</strong> — drag any body, fling it to smash things.</li>
+        <li><strong>Ball / Crate / Plank</strong> — click to drop, stack towers and bridges.</li>
+        <li><strong>Sand / Water</strong> — hold and drag to pour.</li>
+        <li><strong>Rope</strong> — drag from one point to another to hang a rope.</li>
+        <li><strong>Pin</strong> — a fixed peg to rest beams on.</li>
+        <li>Knock the golden star off its perch (top right) to score 100.</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>Tumbleworks — an original physics sandbox. Runs fully offline; no accounts, no ads.</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
